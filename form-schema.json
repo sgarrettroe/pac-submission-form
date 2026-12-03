@@ -247,21 +247,23 @@
           "type": "radio",
           "options": [
             {
-              "value": "traditional_review",
-              "label": "Traditional Review"
-            },
-            {
               "value": "collaborative_peer_feedback",
               "label": "Collaborative Activity Feedback"
+            },
+            {
+              "value": "traditional_review",
+              "label": "Traditional Review"
             },
             {
               "value": "classroom_testing",
               "label": "Classroom Testing"
             }
           ],
-          "required": "TRUE",
+          "required": "IF_VISIBLE",
           "required_first_only": false,
-          "required_for_kinds": [],
+          "required_for_kinds": [
+            "activity_for_review"
+          ],
           "applies_to_kinds": [
             "all"
           ],
@@ -535,7 +537,7 @@
           "section_id": "classroom_context",
           "group_id": null,
           "label": "Activity Type",
-          "type": "checkbox_group",
+          "type": "radio",
           "options": [
             {
               "value": "learning_cycle",
@@ -718,6 +720,10 @@
             {
               "value": "workshop",
               "label": "Workshop"
+            },
+            {
+              "value": "non-academic",
+              "label": "Non-academic setting"
             }
           ],
           "required": "TRUE",
@@ -863,9 +869,11 @@
           "label": "Provide evidence that this activity has been tested in the classroom, and describe how it has been revised based on that feedback.",
           "type": "textarea",
           "options": [],
-          "required": "TRUE",
+          "required": "FALSE",
           "required_first_only": false,
-          "required_for_kinds": [],
+          "required_for_kinds": [
+            "approved_activity"
+          ],
           "applies_to_kinds": [
             "all"
           ],
@@ -926,7 +934,7 @@
           "options": [
             {
               "value": "blanket_author",
-              "label": "I am the sole author of all materials in this activity"
+              "label": "I am or we are the sole author(s) of all materials in this activity"
             },
             {
               "value": "specify",
@@ -996,11 +1004,11 @@
               "options": [
                 {
                   "value": "author",
-                  "label": "I am the author of this material"
+                  "label": "I am or we are the author(s) of this material"
                 },
                 {
                   "value": "source",
-                  "label": "I am not the author of this material."
+                  "label": "I am  or we are not the author of this material."
                 }
               ],
               "required": "TRUE",
