@@ -209,8 +209,7 @@
       "title": "Kind of Feedback",
       "applies_to_kinds": [
         "activity_for_review",
-        "activity_for_testing",
-        "approved_activity"
+        "activity_for_testing"
       ],
       "items": [
         {
@@ -272,8 +271,11 @@
           "show_if": null,
           "disabled_if": {
             "ref": "readiness",
-            "op": "==",
-            "value": "activity_idea"
+            "op": "not_in",
+            "values": [
+              "activity_for_review",
+              "activity_for_testing"
+            ]
           },
           "pdf": {
             "page_break_before": false,
