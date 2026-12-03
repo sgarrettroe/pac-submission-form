@@ -247,21 +247,23 @@
           "type": "radio",
           "options": [
             {
-              "value": "traditional_review",
-              "label": "Traditional Review"
-            },
-            {
               "value": "collaborative_peer_feedback",
               "label": "Collaborative Activity Feedback"
+            },
+            {
+              "value": "traditional_review",
+              "label": "Traditional Review"
             },
             {
               "value": "classroom_testing",
               "label": "Classroom Testing"
             }
           ],
-          "required": "TRUE",
+          "required": "IF_VISIBLE",
           "required_first_only": false,
-          "required_for_kinds": [],
+          "required_for_kinds": [
+            "activity_for_review"
+          ],
           "applies_to_kinds": [
             "all"
           ],
@@ -535,7 +537,7 @@
           "section_id": "classroom_context",
           "group_id": null,
           "label": "Activity Type",
-          "type": "checkbox_group",
+          "type": "radio",
           "options": [
             {
               "value": "learning_cycle",
@@ -718,6 +720,10 @@
             {
               "value": "workshop",
               "label": "Workshop"
+            },
+            {
+              "value": "non-academic",
+              "label": "Non-academic setting"
             }
           ],
           "required": "TRUE",
@@ -857,12 +863,21 @@
         {
           "kind": "field",
           "order": 1.0,
-          "id": "approval_testing_evidence",
+          "id": "evidence_method",
           "section_id": "approval_evidence",
           "group_id": null,
-          "label": "Provide evidence that this activity has been tested in the classroom, and describe how it has been revised based on that feedback.",
-          "type": "textarea",
-          "options": [],
+          "label": "How will you provide evidence of classroom testing?",
+          "type": "radio",
+          "options": [
+            {
+              "value": "written",
+              "label": "I will provide a written summary"
+            },
+            {
+              "value": "document",
+              "label": "I have a prepared document that I will upload in OJS"
+            }
+          ],
           "required": "TRUE",
           "required_first_only": false,
           "required_for_kinds": [],
@@ -870,8 +885,92 @@
             "all"
           ],
           "ui_style": "",
-          "help_text": "Include student performance data, instructor observations, or facilitator notes as applicable.",
+          "help_text": "",
           "show_if": null,
+          "disabled_if": null,
+          "pdf": {
+            "page_break_before": false,
+            "pdf_format": "checklist"
+          }
+        },
+        {
+          "kind": "field",
+          "order": 2.0,
+          "id": "evidence_summary",
+          "section_id": "approval_evidence",
+          "group_id": null,
+          "label": "Written summary of classroom testing and revisions",
+          "type": "textarea",
+          "options": [],
+          "required": "IF_VISIBLE",
+          "required_first_only": false,
+          "required_for_kinds": [],
+          "applies_to_kinds": [
+            "all"
+          ],
+          "ui_style": "",
+          "help_text": "Include student performance data, instructor observations, or facilitator notes as applicable.",
+          "show_if": {
+            "ref": "evidence_method",
+            "op": "==",
+            "value": "written"
+          },
+          "disabled_if": null,
+          "pdf": {
+            "page_break_before": false,
+            "pdf_format": "paragraph"
+          }
+        },
+        {
+          "kind": "field",
+          "order": 3.0,
+          "id": "evidence_upload_note",
+          "section_id": "approval_evidence",
+          "group_id": null,
+          "label": "Bring your evidence document to the OJS submission wizard and upload it as a supplementary file. Add a brief note below describing what it contains so reviewers know what to expect.",
+          "type": "info",
+          "options": [],
+          "required": "FALSE",
+          "required_first_only": false,
+          "required_for_kinds": [],
+          "applies_to_kinds": [
+            "all"
+          ],
+          "ui_style": "",
+          "help_text": "",
+          "show_if": {
+            "ref": "evidence_method",
+            "op": "==",
+            "value": "document"
+          },
+          "disabled_if": null,
+          "pdf": {
+            "page_break_before": false,
+            "pdf_format": "paragraph"
+          }
+        },
+        {
+          "kind": "field",
+          "order": 4.0,
+          "id": "evidence_description",
+          "section_id": "approval_evidence",
+          "group_id": null,
+          "label": "Brief description of your testing evidence document",
+          "type": "textarea",
+          "options": [],
+          "required": "IF_VISIBLE",
+          "required_first_only": false,
+          "required_for_kinds": [],
+          "applies_to_kinds": [
+            "all"
+          ],
+          "ui_style": "",
+          "help_text": "e.g. \"Pre/post test data from Fall 2024, 3 sections of PChem at University of Pittsburgh\"",
+          "show_if": {
+            "ref": "evidence_method",
+            "op": "==",
+            "value": "document"
+          },
           "disabled_if": null,
           "pdf": {
             "page_break_before": false,
@@ -897,7 +996,7 @@
           "id": "copyright_intro",
           "section_id": "copyright_attribution",
           "group_id": null,
-          "label": "The standards for including copyrighted materials changes as activities move toward Approval. \n\n\u2022 APPROVED ACTIVITIES: the author(s) should hold copyright on all materials OR specifically identify the origin of materials that would require a license. \n\n\u2022 REVIEW and TESTING: Activities may use copyrighted materials with proper attribution under Fair Use.",
+          "label": "The standards for including copyrighted materials change as activities move toward Approval. \n\n\u2022 APPROVED ACTIVITIES: the author(s) should hold copyright on all materials OR specifically identify the origin of materials that would require a license. \n\nThinking about the components of the activity beyond its questions, e.g., its images, models, or quotations, indicate the copyright holder of each component.\n\n\u2022 REVIEW and TESTING: Activities may use copyrighted materials with proper attribution under Fair Use.",
           "type": "info",
           "options": [],
           "required": "FALSE",
@@ -926,7 +1025,7 @@
           "options": [
             {
               "value": "blanket_author",
-              "label": "I am the sole author of all materials in this activity"
+              "label": "I am or we are the sole author(s) of all materials in this activity"
             },
             {
               "value": "specify",
@@ -996,11 +1095,11 @@
               "options": [
                 {
                   "value": "author",
-                  "label": "I am the author of this material"
+                  "label": "I am or we are the author(s) of this material"
                 },
                 {
                   "value": "source",
-                  "label": "I am not the author of this material."
+                  "label": "I am  or we are not the author of this material."
                 }
               ],
               "required": "TRUE",
