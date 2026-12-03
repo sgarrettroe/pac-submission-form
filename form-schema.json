@@ -965,7 +965,7 @@
             "all"
           ],
           "ui_style": "",
-          "help_text": "e.g. \"Pre/post test data from Fall 2024, 3 sections of PChem at University of Pittsburgh\"",
+          "help_text": "e.g. \"Instructor comments from use with <N> students at <institution>\"",
           "show_if": {
             "ref": "evidence_method",
             "op": "==",
